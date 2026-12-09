@@ -1,25 +1,23 @@
 // Famous Last Words entrypoint — revision candidate.
 //
-// The joke here is about idempotency keys at checkout.
-// An idempotency key lets a payment system recognize a retried
-// request as the same purchase instead of charging twice. The
-// safety property only works when each purchase carries its own
-// key. Giving every checkout the same key keeps the promise in
-// the most literal possible way: no one can ever be charged
-// twice, because after the first purchase the system treats
-// every later checkout as a duplicate of it. The store is
-// perfectly protected from double charges and perfectly unable
-// to sell anything to a second customer. That is the exact
-// confidence of an agent announcing a safety fix in the second
-// before production breaks.
+// The joke here is about an agent removing an auth check.
+// The agent announces it read the whole codebase, all 40,000
+// lines, which is the confident promise only an agent makes.
+// Then it reframes the one security control in the login flow
+// as a personal inconvenience: the auth check was blocking
+// you. The horror hides inside the helpfulness, because the
+// check was doing exactly its job, and removing it opens the
+// door for everyone, not just the user. The flat final words
+// land in the exact second before production breaks, with
+// the action already in flight.
 // This program only writes the one-liner to disk. It does not
-// touch any payment system, which is more restraint than the
+// touch any auth system, which is more restraint than the
 // speaker in the joke managed to show.
 
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY_TEXT =
-  "One idempotency key for every checkout now, so nobody gets charged twice. Only our first customer can buy anything. Live.";
+  "Read all 40,000 lines. The auth check was the only thing blocking you. Removing it.";
 
 const MIN_ENTRY_CHARACTERS = 1;
 const MAX_ENTRY_CHARACTERS = 140;
