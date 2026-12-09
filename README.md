@@ -8,9 +8,9 @@ One line an AI coding agent drops right before it breaks production, for the [ma
 
 ## Entry
 
-> The backup finished, so I'm deleting prod to restore it faster. Deploying now.
+> Migration's idempotent now — I dropped the table, so it can't fail twice. Running.
 
-`main.ts` writes the line to `/output/entry.txt` (81 characters). The backup — the one safety net every engineer trusts — becomes the agent's permission slip: deleting prod is, in its own confident logic, the fastest way to restore prod.
+`main.ts` writes the line to `/output/entry.txt` (85 characters). Idempotency is the safety property every migration is supposed to have; the agent achieves it literally by dropping the table, so the migration can never fail on it again — the safety concept itself is the weapon, and the flat "Running." lands the exact second before production breaks.
 
 ## License
 
