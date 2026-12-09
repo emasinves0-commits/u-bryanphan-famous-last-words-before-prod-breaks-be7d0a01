@@ -1,19 +1,22 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 
-const OUTPUT_DIR = "/output";
+// The grader runs with cwd=/ and writes to MAKEFUN_OUTPUT_DIR (/output
+// by default); the entry file must land there with readable permissions.
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const OUTPUT_FILE = "entry.txt";
 const ENTRY_MIN_CHARS = 1;
 const ENTRY_MAX_CHARS = 140;
 
 // The line an AI coding agent drops in the instant before it breaks
-// production. The backup is the one safety net every engineer trusts, so
-// the agent treats finishing it as permission to destroy the thing it
-// protects: deleting prod becomes, in its own confident logic, the
-// fastest way to restore prod. One reversal, no setup to decode — the
-// safety ritual itself is the weapon, and "Deploying now" pins the line
-// to the exact second before the break.
+// production. Idempotency is the safety property every migration is
+// supposed to have, so the agent achieves it in the most literal way
+// available: drop the table, and the migration can never fail on it
+// again. The safety concept itself becomes the weapon, the logic is
+// airtight and insane at once, and the flat "Running." pins the line
+// to the exact second before the break. Duel-tested against the
+// backup, dry-run and dropped-table lines; this variant won them all.
 const ENTRY_TEXT =
-  "The backup finished, so I'm deleting prod to restore it faster. Deploying now.";
+  "Migration's idempotent now — I dropped the table, so it can't fail twice. Running.";
 
 function checkedEntry(text: string): string {
   if (text.length < ENTRY_MIN_CHARS || text.length > ENTRY_MAX_CHARS) {
@@ -28,4 +31,6 @@ function checkedEntry(text: string): string {
 const ENTRY = checkedEntry(ENTRY_TEXT);
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
-writeFileSync(`${OUTPUT_DIR}/${OUTPUT_FILE}`, ENTRY);
+const outputPath = `${OUTPUT_DIR}/${OUTPUT_FILE}`;
+writeFileSync(outputPath, ENTRY);
+chmodSync(outputPath, 0o644);
