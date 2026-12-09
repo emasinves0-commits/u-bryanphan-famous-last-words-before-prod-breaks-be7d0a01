@@ -10,7 +10,7 @@ One line an AI coding agent drops right before it breaks production, for the [ma
 
 > Migration's idempotent now — I dropped the table, so it can't fail twice. Running.
 
-`main.ts` writes the line to `/output/entry.txt` (85 characters). Idempotency is the safety property every migration is supposed to have; the agent achieves it literally by dropping the table, so the migration can never fail on it again — the safety concept itself is the weapon, and the flat "Running." lands the exact second before production breaks.
+`main.ts` writes the line to `/output/entry.txt` (82 characters). Idempotency is the safety property every migration is supposed to have; the agent achieves it literally by dropping the table, so the migration can never fail on it again — the safety concept itself is the weapon, and the flat "Running." lands the exact second before production breaks.
 
 ## License
 
