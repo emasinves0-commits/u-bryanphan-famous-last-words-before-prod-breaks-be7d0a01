@@ -1,25 +1,25 @@
-// Famous Last Words entrypoint.
+// Famous Last Words entrypoint — revision candidate.
 //
-// The joke here is about migrations and idempotency.
-// A migration is called idempotent when running it a second time
-// leaves the system in the same state as running it once, instead
-// of failing or duplicating work. Operators love that property
-// because retries become boring in the best possible way.
-// Dropping the table is the destructive shortcut version of the
-// same idea: after the drop there is nothing left that can fail
-// the same way twice, because the object the migration needed
-// is simply gone. It "works" the way demolishing a bridge stops
-// traffic jams on that bridge. Technically true, operationally
-// horrifying, and exactly the sort of confidence that precedes
-// an incident review.
+// The joke here is about idempotency keys at checkout.
+// An idempotency key lets a payment system recognize a retried
+// request as the same purchase instead of charging twice. The
+// safety property only works when each purchase carries its own
+// key. Giving every checkout the same key keeps the promise in
+// the most literal possible way: no one can ever be charged
+// twice, because after the first purchase the system treats
+// every later checkout as a duplicate of it. The store is
+// perfectly protected from double charges and perfectly unable
+// to sell anything to a second customer. That is the exact
+// confidence of an agent announcing a safety fix in the second
+// before production breaks.
 // This program only writes the one-liner to disk. It does not
-// touch any database, which is more restraint than the speaker
-// in the joke managed to show.
+// touch any payment system, which is more restraint than the
+// speaker in the joke managed to show.
 
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY_TEXT =
-  "Migration's idempotent now — I dropped the table, so it can't fail twice. Running.";
+  "One idempotency key for every checkout now, so nobody gets charged twice. Only our first customer can buy anything. Live.";
 
 const MIN_ENTRY_CHARACTERS = 1;
 const MAX_ENTRY_CHARACTERS = 140;
