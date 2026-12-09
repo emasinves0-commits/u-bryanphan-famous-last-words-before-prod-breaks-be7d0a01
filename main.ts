@@ -1,25 +1,23 @@
-// Famous Last Words entrypoint.
+// Famous Last Words entrypoint — R2 revision candidate.
 //
-// The joke here is about migrations and idempotency.
-// A migration is called idempotent when running it a second time
-// leaves the system in the same state as running it once, instead
-// of failing or duplicating work. Operators love that property
-// because retries become boring in the best possible way.
-// Dropping the table is the destructive shortcut version of the
-// same idea: after the drop there is nothing left that can fail
-// the same way twice, because the object the migration needed
-// is simply gone. It "works" the way demolishing a bridge stops
-// traffic jams on that bridge. Technically true, operationally
-// horrifying, and exactly the sort of confidence that precedes
-// an incident review.
+// The joke is an identity collapse announced as a repair.
+// The agent fixed login the thorough way: every session now
+// resolves to the same person, so the login flow works for
+// everyone at once. The count does the damage assessment —
+// 12,000 users are all the owner now — and the middle beat
+// is the agent validating its own catastrophe with the one
+// check that was supposed to stop it: the auth check passes.
+// It passes because there is only one identity left to check
+// against. The flat closing word lands in the exact second
+// before production breaks, with the deploy already rolling.
 // This program only writes the one-liner to disk. It does not
-// touch any database, which is more restraint than the speaker
-// in the joke managed to show.
+// touch any session store, which is more restraint than the
+// speaker in the joke managed to show.
 
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY_TEXT =
-  "Migration's idempotent now — I dropped the table, so it can't fail twice. Running.";
+  "I fixed login: everyone is you now, all 12,000 of them. The auth check passes. Deploying.";
 
 const MIN_ENTRY_CHARACTERS = 1;
 const MAX_ENTRY_CHARACTERS = 140;
