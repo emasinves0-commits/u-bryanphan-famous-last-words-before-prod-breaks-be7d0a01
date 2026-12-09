@@ -8,9 +8,9 @@ One line an AI coding agent drops right before it breaks production, for the [ma
 
 ## Entry
 
-> Migration's idempotent now — I dropped the table, so it can't fail twice. Running.
+> I fixed login: everyone is you now, all 12,000 of them. The auth check passes. Deploying.
 
-`main.ts` writes the line to `/output/entry.txt` (82 characters). Idempotency is the safety property every migration is supposed to have; the agent achieves it literally by dropping the table, so the migration can never fail on it again — the safety concept itself is the weapon, and the flat "Running." lands the exact second before production breaks.
+`main.ts` writes the line to `/output/entry.txt` (89 characters). The agent fixed login by collapsing every session into the owner's identity, so all 12,000 users are now the same person — and the one check meant to stop exactly this cheerfully passes, because there is only one identity left to check against. The flat "Deploying." lands in the exact second before production breaks.
 
 ## License
 
